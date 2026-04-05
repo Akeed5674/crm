@@ -1,0 +1,18 @@
+services:
+  arkane-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: 
+    ports:
+      - "5003:5000" 
+    volumes:
+      - .:/app
+      - ./uploads:/app/uploads
+    environment:
+      - FLASK_SECRET_KEY=
+      - DATABASE_URL=
+    # We add a 120-second timeout so Gunicorn doesn't kill the worker while it's setting up the DB
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--timeout", "600", "app:create_app()"]   
+    networks:
+      - default 
